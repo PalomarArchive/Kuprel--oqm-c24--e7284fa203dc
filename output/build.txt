@@ -1,0 +1,21 @@
+# Strict build of this repository's Lean files with Lean 4.37.1 and Mathlib v4.37.1
+# (commit 58f6e1ab), on 2026-12-24 between 23:04 and 23:06 UTC. Each module was compiled in
+# dependency order by a local wrapper script, which runs the same lean binary, against the same
+# prebuilt Mathlib, with the same options as lean/build.sh: -j1 -DautoImplicit=false, plus
+# -DwarningAsError=true for every module except Challenge.lean, which states the two theorems with
+# `sorry` on purpose. The times are the seconds spent in Lean.
+C24.Defs: ok (8.3 s)
+C24.Clifford: ok (22.7 s)
+C24.Blocks: ok (15.1 s)
+C24.Code: ok (19.1 s)
+C24.Converse: ok (11.2 s)
+C24.Attain: ok (11.5 s)
+C24.Main: ok (8.0 s)
+Solution: ok (8.4 s)
+Challenge.lean:76:8: warning: declaration uses `sorry`
+Challenge.lean:81:8: warning: declaration uses `sorry`
+Challenge: ok (7.2 s; its only output is the two warnings above)
+
+# Not part of this record: lean/build.sh itself, its leanchecker replay and lake comparator were
+# not run on the Lean 4.37.1 version. Palomar's mechanical verification runs Comparator, Lean's
+# kernel and the independent kernel con-ron.
