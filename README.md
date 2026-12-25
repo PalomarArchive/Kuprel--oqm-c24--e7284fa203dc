@@ -181,7 +181,7 @@ def FiveBitCode : Prop :=
     2 * (3 / 4 : ℝ) * (1 - 3 / 4) < 1 / 2 - 1 / (4 * √5)
 ```
 
-The other seven are copied without change from [C24/DefsMore.lean](lean/C24/DefsMore.lean); they
+The other seven, added in version 2 at the end of [C24/Defs.lean](lean/C24/Defs.lean), are copied without change; they
 are shown here without their docstrings, which quote the preprint and the catalogue entry:
 
 ```lean
@@ -240,7 +240,7 @@ attains it.
 The definitions behind Theorem 3.1 match Section 3 of the preprint (and its Section 1 for the bias
 of a measurement):
 
-| Rødgaard, Sections 1 and 3 | Lean ([Challenge.lean](lean/Challenge.lean), from DefsMore) |
+| Rødgaard, Sections 1 and 3 | Lean ([Challenge.lean](lean/Challenge.lean), from the end of Defs) |
 |---|---|
 | the bias of a word measurement, b_{xi}(Q) = 1 − 2L_{xi}(Q) | `bias Q ρ x i = 1 - 2 * bitError Q ρ x i` |
 | separate biases 0 < b_i ≤ 1/2 | `b : Fin n → ℝ` with `0 < b i ∧ b i ≤ 1 / 2` (a hypothesis of `BiasRegion`) |
@@ -424,7 +424,7 @@ formulas a bit stands for its sign (+1 for 0, −1 for 1), so that y_i = ±1.
 | [Converse](lean/C24/Converse.lean) | the lower bound for every measurement (`signed_sum_le`, `ten_errors`, `converse`) |
 | [Attain](lean/C24/Attain.lean) | the measurement `best` (`best_isPOVM`, `best_error`) |
 | [Main](lean/C24/Main.lean) | the code on four qubits (`qubitCode`), `fiveBitCode`, `pointwiseConjecture_false` |
-| [DefsMore](lean/C24/DefsMore.lean) | the statements of version 2: `bias`, `HasSeparateBiases`, `GuaranteedOn`, `Guaranteed`, `BiasRegion`, `PointwiseConjectureAt`, `ConjectureThreshold` |
+| [DefsMore](lean/C24/DefsMore.lean) | re-exports the statements of version 2 (`bias`, `HasSeparateBiases`, `GuaranteedOn`, `Guaranteed`, `BiasRegion`, `PointwiseConjectureAt`, `ConjectureThreshold`), which are at the end of Defs |
 | [MoreSigns](lean/C24/MoreSigns.lean) | sums of signs over all words of length n; the bias as a signed sum (`bias_eq_sum`); the signed bias of a test (`signedBias_eq`) |
 | [MoreSuff](lean/C24/MoreSuff.lean) | sufficiency: Rødgaard's measurement `joint` (`one_sub_obs_sq`, `joint_posSemidef`, `joint_isPOVM`, `joint_bias`, `sufficiency`) |
 | [MoreOrdinary](lean/C24/MoreOrdinary.lean) | tensor products `piKron` of one-qubit matrices (adapted from Brett Kuprel's own library, see [Credits](#credits)); the states of the ordinary words and their tests (`ordState_density`, `ordTest_bias`) |
@@ -433,7 +433,7 @@ formulas a bit stands for its sign (+1 for 0, −1 for 1), so that y_i = ±1.
 | [MoreConverse](lean/C24/MoreConverse.lean) | the converse for the flagged code (`two_biases`, `converseN`); moving a code to more qubits (`embed`) |
 | [MoreAssembly](lean/C24/MoreAssembly.lean) | the dimension count (`card_le`); both directions of Theorem 3.1 (`guaranteedOn_of_sum_le`, `necessity`, `sum_le_of_guaranteedOn`); the thresholds (`conjecture_holds`, `conjecture_fails`) |
 | [MainMore](lean/C24/MainMore.lean) | `biasRegion`, `conjectureThreshold`, `pointwiseConjecture_iff` |
-| [Challenge](lean/Challenge.lean) | the definitions of Defs and DefsMore and the five theorems with `sorry`; imports only Mathlib |
+| [Challenge](lean/Challenge.lean) | the definitions of Defs and the five theorems with `sorry`; imports only Mathlib |
 | [Solution](lean/Solution.lean) | imports Main and MainMore, which prove the five theorems |
 
 ### Compared with the preprint
@@ -518,8 +518,11 @@ that Lean 4.37.1 deprecates (`if_pos`, `if_neg`, `if_true`, `if_false`) by their
 (`ite_eq_left`, `ite_eq_right`, `ite_true`, `ite_false`). For version 1, the constants that the two
 theorems depend on, printed in the environments of Challenge.lean and of Solution.lean, agreed
 apart from the internal names of anonymous instance arguments. Version 2 was written directly for
-Lean 4.37.1. Its definitions in Challenge.lean are copied byte for byte from C24/Defs.lean and
-C24/DefsMore.lean (checked by a script); the comparison of constants was not repeated. Only
+Lean 4.37.1. Its definitions are at the end of C24/Defs.lean, after those of version 1 and in the same order as
+in Challenge.lean, so that Lean gives the auxiliary proofs inside them the same names in both files
+(a separate statement file made Palomar's preflight reject the first version-2 commit). A script
+checked that the definitions are copied byte for byte, and their fully elaborated forms
+(`set_option pp.all true`) were compared and found identical, auxiliary names included. Only
 Comparator's check is binding.
 
 The `lean/` directory follows the layout of the [Palomar](https://palomar-registry.org) registry:
@@ -571,7 +574,7 @@ Palomar's editorial review against its published policy; an agent using claude-o
 revised the README, the metadata and output/ in response, without changing any Lean file.
 
 Version 2 (25 December 2026) used the model claude-opus-5-5 throughout. One agent stated the
-remaining results in a new file (C24/DefsMore.lean) and proved them in new modules, without
+remaining results (now at the end of C24/Defs.lean) and proved them in new modules, without
 changing any definition or statement of version 1. Unlike the statement of version 1, these
 statements were written by the agent that proved them; a separate agent then reviewed them against
 the preprint, the paper of Lin and de Wolf and the catalogue entry, with compiled sanity checks,

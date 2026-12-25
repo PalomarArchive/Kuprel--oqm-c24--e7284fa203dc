@@ -279,7 +279,7 @@ automation:
       framework: "Claude Code"
       tool_setup: >-
         Version 2, on 25 December 2026, under the direction of Brett Kuprel. One agent stated the
-        remaining results (C24/DefsMore.lean: Theorem 3.1 of the preprint as BiasRegion, and the
+        remaining results (at the end of C24/Defs.lean: Theorem 3.1 of the preprint as BiasRegion, and the
         consequence for Conjecture 1 recorded by the catalogue entry as ConjectureThreshold) and
         proved them in new modules (C24/MoreSigns.lean, MoreSuff.lean, MoreOrdinary.lean,
         MoreClifford.lean, MoreCode.lean, MoreConverse.lean, MoreAssembly.lean and MainMore.lean),
@@ -353,7 +353,7 @@ review:
     replay of every module, passed. Agents also rehearsed Palomar's editorial
     review of the documents against its published policy; it found no blocking problem, and its
     suggestions changed only the README, this metadata and output/. In version 2, an agent that had
-    not written them reviewed the new statements (DefsMore.lean, MainMore.lean) clause by clause
+    not written them reviewed the new statements (now at the end of Defs.lean; MainMore.lean) clause by clause
     against Section 3 of Rødgaard's preprint, Definition 1 and Conjecture 1 of Lin and de Wolf and
     the catalogue entry, compiled sanity checks (biasRegion excludes t_i = 1/4 at n = 5, b_i = 1/2,
     m = 4, and part two of ConjectureThreshold at n = 5, p = 3/4, m = 4 gives the negation of

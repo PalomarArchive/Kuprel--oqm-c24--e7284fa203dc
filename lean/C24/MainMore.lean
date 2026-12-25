@@ -5,7 +5,8 @@ public import C24.MoreAssembly
 /-!
 # OQM C24: Theorem 3.1 of Rødgaard's preprint and the thresholds for Conjecture 1
 
-The statements are in `C24.DefsMore`; this file proves one theorem for each.
+The statements are at the end of `C24.Defs` (re-exported by `C24.DefsMore`); this file proves one
+theorem for each.
 
 * `biasRegion : BiasRegion` is Theorem 3.1 of R. B. Rødgaard, "A counterexample to the pointwise
   decoding conjecture for quantum random access codes" (GitHub preprint of 15 December 2026,

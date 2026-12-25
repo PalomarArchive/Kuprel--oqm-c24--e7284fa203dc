@@ -21,8 +21,8 @@ This file states five theorems: `C24.fiveBitCode : FiveBitCode`,
 `C24.conjectureThreshold : ConjectureThreshold` and `C24.pointwiseConjecture_iff`, which says that
 `PointwiseConjecture` is `PointwiseConjectureAt n m p` for all `n`, `m` and all `p ≥ 1/2`.
 
-The definitions below are copied without change from `C24/Defs.lean` (`IsPOVM` to `FiveBitCode`)
-and from `C24/DefsMore.lean` (`bias` to `ConjectureThreshold`). The theorems are stated with
+The definitions below are copied without change from `C24/Defs.lean`: `IsPOVM` to `FiveBitCode`
+from version 1, and `bias` to `ConjectureThreshold` from version 2. The theorems are stated with
 `sorry`: each `sorry` marks a statement to be proved and is not a proof. `Solution.lean` imports the
 proofs in `C24/Main.lean` and `C24/MainMore.lean`, and Comparator checks that the statements, and
 the definitions they use, agree.

@@ -1,5 +1,5 @@
 # Axioms of the five compared theorems and of 34 results they rest on, with Lean 4.37.1 and Mathlib
-# v4.37.1 (commit 58f6e1ab), on 2026-12-25 at 14:28 UTC, in the clean-room run recorded in
+# v4.37.1 (commit 58f6e1ab), on 2026-12-25 at 14:57 UTC, in the clean-room run recorded in
 # replay.txt and against the modules compiled there (build.txt). A local wrapper script ran lean
 # (-j1) on a scratch file that imports Solution and contains the #print axioms lines whose output
 # follows. lean/build.sh prints the axioms of the same theorems.
