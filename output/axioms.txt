@@ -1,12 +1,13 @@
-# Axioms of the two compared theorems and of 16 results they rest on, with Lean 4.37.1 and Mathlib
-# v4.37.1 (commit 58f6e1ab), on 2026-12-24 at 23:06 UTC, against the modules compiled in build.txt.
-# A local wrapper script ran lean (-j1 -DautoImplicit=false) on a scratch file that imports
-# Solution and contains two #check lines and the #print axioms lines whose output follows.
-# lean/build.sh prints the same list of axioms.
-C24.fiveBitCode : C24.FiveBitCode
-C24.pointwiseConjecture_false : ¬C24.PointwiseConjecture
+# Axioms of the five compared theorems and of 34 results they rest on, with Lean 4.37.1 and Mathlib
+# v4.37.1 (commit 58f6e1ab), on 2026-12-25 at 14:28 UTC, in the clean-room run recorded in
+# replay.txt and against the modules compiled there (build.txt). A local wrapper script ran lean
+# (-j1) on a scratch file that imports Solution and contains the #print axioms lines whose output
+# follows. lean/build.sh prints the axioms of the same theorems.
 'C24.fiveBitCode' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C24.pointwiseConjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.biasRegion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.conjectureThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.pointwiseConjecture_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C24.qubitCode_isQRAC' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C24.qubitCode_decodable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C24.qubitCode_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -23,3 +24,21 @@ C24.pointwiseConjecture_false : ¬C24.PointwiseConjecture
 'C24.bloch_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C24.gam_clifford' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C24.pauli_clifford' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.guaranteedOn_of_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.sum_le_of_guaranteedOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.conjecture_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.conjecture_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.joint_isPOVM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.joint_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.converseN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.codeN_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.testN_isPOVM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.testN_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.exists_clifford_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.trace_mul_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.ordTest_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.ordState_density' depends on axioms: [propext, Classical.choice, Quot.sound]

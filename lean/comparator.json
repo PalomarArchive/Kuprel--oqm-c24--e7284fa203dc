@@ -1,6 +1,12 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["C24.fiveBitCode", "C24.pointwiseConjecture_false"],
+  "theorem_names": [
+    "C24.fiveBitCode",
+    "C24.pointwiseConjecture_false",
+    "C24.biasRegion",
+    "C24.conjectureThreshold",
+    "C24.pointwiseConjecture_iff"
+  ],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

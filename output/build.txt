@@ -1,22 +1,35 @@
 # Strict build of this repository's Lean files with Lean 4.37.1 and Mathlib v4.37.1
-# (commit 58f6e1ab), on 2026-12-24 between 23:04 and 23:06 UTC. Each module was compiled in
-# dependency order by a local wrapper script, which runs the same lean binary, against the same
-# prebuilt Mathlib, with the same options as lean/build.sh: -j1 -DautoImplicit=false, plus
-# -DwarningAsError=true for every module except Challenge.lean, which states the two theorems with
-# `sorry` on purpose. The times are the seconds spent in Lean.
-C24.Defs: ok (8.3 s)
-C24.Clifford: ok (22.7 s)
-C24.Blocks: ok (15.1 s)
-C24.Code: ok (19.1 s)
-C24.Converse: ok (11.2 s)
-C24.Attain: ok (11.5 s)
-C24.Main: ok (8.0 s)
-Solution: ok (8.4 s)
-Challenge.lean:76:8: warning: declaration uses `sorry`
-Challenge.lean:81:8: warning: declaration uses `sorry`
-Challenge: ok (7.2 s; its only output is the two warnings above)
+# (commit 58f6e1ab), on 2026-12-25 between 14:24 and 14:27 UTC, in the clean-room run recorded in
+# replay.txt. Each module was compiled in dependency order, up to three at a time, by a local
+# wrapper script, which runs the same lean binary, against the same prebuilt Mathlib, with the same
+# options as lean/build.sh: -j1 -DautoImplicit=false, plus -DwarningAsError=true for every module
+# except Challenge.lean, which states the five theorems with `sorry` on purpose. The modules are
+# listed in the order in which they finished. The times are wall-clock seconds, including any wait
+# for one of three shared slots.
+Challenge: ok (13 s; its only output is the five warnings below)
+Challenge.lean:141:8: warning: declaration uses `sorry`
+Challenge.lean:146:8: warning: declaration uses `sorry`
+Challenge.lean:153:8: warning: declaration uses `sorry`
+Challenge.lean:160:8: warning: declaration uses `sorry`
+Challenge.lean:166:8: warning: declaration uses `sorry`
+C24.Defs: ok (16 s)
+C24.Clifford: ok (26 s)
+C24.DefsMore: ok (11 s)
+C24.Blocks: ok (16 s)
+C24.MoreSigns: ok (11 s)
+C24.Code: ok (18 s)
+C24.MoreOrdinary: ok (28 s)
+C24.MoreSuff: ok (30 s)
+C24.Attain: ok (23 s)
+C24.Converse: ok (13 s)
+C24.Main: ok (9 s)
+C24.MoreClifford: ok (12 s)
+C24.MoreCode: ok (14 s)
+C24.MoreConverse: ok (15 s)
+C24.MoreAssembly: ok (13 s)
+C24.MainMore: ok (12 s)
+Solution: ok (12 s)
 
 # Not part of this record: lean/build.sh itself was not run on these files (wrapper scripts ran its
-# steps); a later fresh strict build with a leanchecker replay of every module is in replay.txt;
-# lake comparator was not run locally. Palomar's mechanical verification runs Comparator, Lean's
-# kernel and the independent kernel con-ron.
+# steps); lake comparator was not run locally. Palomar's mechanical verification runs Comparator,
+# Lean's kernel and the independent kernel con-ron.

@@ -5,8 +5,8 @@
 #   LEAN   the lean 4.37.1 binary (leanchecker is taken from the same directory)
 #   PKG    a directory whose subdirectories are built lake packages (mathlib, batteries, ...)
 #   EXTRA  extra LEAN_PATH entries, each ending in ':'
-# Every module is compiled with warnings as errors, except Challenge.lean, which states the two
-# theorems with `sorry` on purpose: its only allowed output is the two "declaration uses `sorry`"
+# Every module is compiled with warnings as errors, except Challenge.lean, which states the five
+# theorems with `sorry` on purpose: its only allowed output is the five "declaration uses `sorry`"
 # warnings. The script stops at the first failure; it ends with "leanchecker: ok" on success.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -16,12 +16,19 @@ EXTRA=${EXTRA:-}
 BIN=$(dirname "$LEAN")
 export LEAN_PATH=$PWD/build:${EXTRA}$(ls -d "$PKG"/*/.lake/build/lib/lean | tr '\n' ':')
 # All modules, in dependency order.
-MODS="C24.Defs C24.Clifford C24.Blocks C24.Code C24.Converse C24.Attain C24.Main Challenge Solution"
-# The two compared theorems, then the main results they rest on.
-THMS="C24.fiveBitCode C24.pointwiseConjecture_false C24.qubitCode_isQRAC C24.qubitCode_decodable
+MODS="C24.Defs C24.Clifford C24.Blocks C24.Code C24.Converse C24.Attain C24.Main C24.DefsMore
+  C24.MoreSigns C24.MoreSuff C24.MoreOrdinary C24.MoreClifford C24.MoreCode C24.MoreConverse
+  C24.MoreAssembly C24.MainMore Challenge Solution"
+# The five compared theorems, then the main results they rest on.
+THMS="C24.fiveBitCode C24.pointwiseConjecture_false C24.biasRegion C24.conjectureThreshold
+  C24.pointwiseConjecture_iff C24.qubitCode_isQRAC C24.qubitCode_decodable
   C24.qubitCode_converse C24.qubitCode_attained C24.bound_gt C24.converse C24.ten_errors
   C24.signed_sum_le C24.best_isPOVM C24.best_error C24.test_isPOVM C24.test_success C24.code_density
-  C24.bloch_posSemidef C24.gam_clifford C24.pauli_clifford"
+  C24.bloch_posSemidef C24.gam_clifford C24.pauli_clifford C24.guaranteedOn_of_sum_le
+  C24.sum_le_of_guaranteedOn C24.necessity C24.card_le C24.conjecture_holds C24.conjecture_fails
+  C24.sufficiency C24.joint_isPOVM C24.joint_bias C24.converseN C24.embed C24.codeN_density
+  C24.testN_isPOVM C24.testN_bias C24.exists_clifford_n C24.trace_mul_sum_le C24.ordTest_bias
+  C24.ordState_density"
 mkdir -p build
 TMP=$(mktemp -d "$PWD/build/tmp.XXXXXX")
 trap 'rm -rf "$TMP"' EXIT
@@ -38,8 +45,8 @@ for M in $MODS; do
   if [ "$M" = Challenge ]; then
     other=$(grep -vc 'warning: declaration uses .sorry.$' "$TMP/log" || true)
     sorries=$(grep -c 'warning: declaration uses .sorry.$' "$TMP/log" || true)
-    if [ "$other" != 0 ] || [ "$sorries" != 2 ]; then
-      echo "Challenge: FAILED (only the two warnings about its deliberate sorry are allowed)"
+    if [ "$other" != 0 ] || [ "$sorries" != 5 ]; then
+      echo "Challenge: FAILED (only the five warnings about its deliberate sorry are allowed)"
       exit 1
     fi
   fi

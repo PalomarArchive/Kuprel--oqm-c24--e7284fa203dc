@@ -11,8 +11,8 @@ public import C24.Converse
 `C24.Defs`: there is a code of five bits in four qubits, each bit readable with success `3/4`, for
 which the best measurement of the whole word has worst error exactly `1/2 - 1/(4√5)`, more than
 `3/8`. `pointwiseConjecture_false` concludes that Conjecture 1 of H.-H. Lin and R. de Wolf
-(arXiv:2506.01903) fails, at `n = 5`, `m = 4`, `p = 3/4`. Only these two results are formalized:
-Theorem 3.1 of the preprint, the exact region of simultaneous biases for `n ≥ 5`, is not.
+(arXiv:2506.01903) fails, at `n = 5`, `m = 4`, `p = 3/4`. Theorem 3.1 of the preprint, the exact
+region of simultaneous biases for `n ≥ 5`, is proved separately, in `C24.MainMore`.
 
 The code is `qubitCode`: the operators `code` of `C24.Code`, moved from the index set `Ix` to four
 qubits by an arbitrary bijection of the two bases. The parts of the theorem are stated for it one by

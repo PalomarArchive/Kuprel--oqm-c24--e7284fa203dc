@@ -13,9 +13,10 @@ five bits in four qubits ("A counterexample to the pointwise decoding conjecture
 access codes", GitHub preprint of 15 December 2026, submitted to the Open Quantum Problems
 catalogue in its issue #175). Its Theorem 2.1 is stated here as `FiveBitCode`.
 
-Only Theorem 2.1 of the preprint and the failure of Conjecture 1 are formalized, as
-`C24.fiveBitCode` and `C24.pointwiseConjecture_false` in `C24.Main`. Theorem 3.1 of the preprint,
-the exact region of simultaneous biases for `n ≥ 5`, is not.
+Theorem 2.1 of the preprint and the failure of Conjecture 1 are proved as `C24.fiveBitCode` and
+`C24.pointwiseConjecture_false` in `C24.Main`. Theorem 3.1 of the preprint, the exact region of
+simultaneous biases for `n ≥ 5`, and the thresholds for Conjecture 1 that follow from it are stated
+in `C24.DefsMore` and proved in `C24.MainMore`.
 -/
 
 open Matrix

@@ -1,36 +1,92 @@
 # Fresh strict build and kernel replay of this repository's Lean files with Lean 4.37.1 and Mathlib
-# v4.37.1 (commit 58f6e1ab), on 2026-12-24 between 23:27 and 23:29 UTC. A local script copied the
-# nine .lean files into a new empty directory (their SHA-256 hashes equal those of the files in
+# v4.37.1 (commit 58f6e1ab), on 2026-12-25 between 14:24 and 14:30 UTC. A local script copied the
+# 18 .lean files into a new empty directory (their SHA-256 hashes equal those of the files in
 # lean/), scanned them for forbidden constructs (sorry outside Challenge.lean, admit,
 # native_decide, axiom, unsafe, extern, implemented_by, macros and similar; none was found),
 # compiled every module in dependency order with -j1 -DautoImplicit=false -DwarningAsError=true
 # (Challenge.lean without warningAsError, and allowed to warn only about its deliberate sorry),
-# printed the axioms of the two compared theorems through Solution, and replayed every module in
-# Lean's kernel with leanchecker 4.37.1. The lean and leanchecker binaries ran through local
-# wrapper scripts; lake was not used. The times are wall-clock seconds; modules ran up to three at
-# a time. The report follows, without its line naming the local working directory.
+# printed through Solution the axioms of the five compared theorems and of 34 results they rest
+# on, and replayed every module in Lean's kernel with leanchecker 4.37.1. The lean and leanchecker
+# binaries ran through local wrapper scripts; lake was not used. The times are wall-clock seconds,
+# including any wait for one of three shared slots; modules ran up to three at a time. The report
+# follows, without its line naming the local working directory.
 == forbidden constructs (Challenge.lean is expected to contain sorry)
-== strict build of 9 modules, 1192 lines
-ok   C24/Defs (8 s)
-ok   Challenge (16 s)
-ok   C24/Clifford (24 s)
-ok   C24/Blocks (12 s)
-ok   C24/Code (12 s)
-ok   C24/Attain (11 s)
-ok   C24/Converse (11 s)
-ok   C24/Main (6 s)
-ok   Solution (5 s)
+== strict build of 18 modules, 2775 lines
+ok   Challenge (13 s)
+ok   C24/Defs (16 s)
+ok   C24/Clifford (26 s)
+ok   C24/DefsMore (11 s)
+ok   C24/Blocks (16 s)
+ok   C24/MoreSigns (11 s)
+ok   C24/Code (18 s)
+ok   C24/MoreOrdinary (28 s)
+ok   C24/MoreSuff (30 s)
+ok   C24/Attain (23 s)
+ok   C24/Converse (13 s)
+ok   C24/Main (9 s)
+ok   C24/MoreClifford (12 s)
+ok   C24/MoreCode (14 s)
+ok   C24/MoreConverse (15 s)
+ok   C24/MoreAssembly (13 s)
+ok   C24/MainMore (12 s)
+ok   Solution (12 s)
 == axioms (through Solution)
 'C24.fiveBitCode' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C24.pointwiseConjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.biasRegion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.conjectureThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.pointwiseConjecture_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.qubitCode_isQRAC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.qubitCode_decodable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.qubitCode_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.qubitCode_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.bound_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.ten_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.signed_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.best_isPOVM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.best_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.test_isPOVM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.test_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.code_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.bloch_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.gam_clifford' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.pauli_clifford' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.guaranteedOn_of_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.sum_le_of_guaranteedOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.conjecture_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.conjecture_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.joint_isPOVM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.joint_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.converseN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.codeN_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.testN_isPOVM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.testN_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.exists_clifford_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.trace_mul_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.ordTest_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.ordState_density' depends on axioms: [propext, Classical.choice, Quot.sound]
 == kernel replay (leanchecker 4.37.1)
-replayed C24.Blocks (14 s)
-replayed C24.Attain (14 s)
-replayed C24.Clifford (14 s)
-replayed C24.Code (13 s)
+replayed C24.Clifford (12 s)
+replayed C24.Blocks (12 s)
+replayed C24.Attain (13 s)
 replayed C24.Converse (14 s)
+replayed C24.Code (14 s)
 replayed C24.Defs (14 s)
 replayed C24.Main (13 s)
-replayed Challenge (13 s)
-replayed Solution (14 s)
+replayed C24.DefsMore (14 s)
+replayed C24.MainMore (14 s)
+replayed C24.MoreAssembly (14 s)
+replayed C24.MoreCode (14 s)
+replayed C24.MoreClifford (16 s)
+replayed C24.MoreSigns (13 s)
+replayed C24.MoreConverse (17 s)
+replayed C24.MoreOrdinary (16 s)
+replayed C24.MoreSuff (15 s)
+replayed Challenge (16 s)
+replayed Solution (16 s)
 PASS
