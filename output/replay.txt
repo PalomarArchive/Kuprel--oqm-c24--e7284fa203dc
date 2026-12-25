@@ -1,0 +1,36 @@
+# Fresh strict build and kernel replay of this repository's Lean files with Lean 4.37.1 and Mathlib
+# v4.37.1 (commit 58f6e1ab), on 2026-12-24 between 23:27 and 23:29 UTC. A local script copied the
+# nine .lean files into a new empty directory (their SHA-256 hashes equal those of the files in
+# lean/), scanned them for forbidden constructs (sorry outside Challenge.lean, admit,
+# native_decide, axiom, unsafe, extern, implemented_by, macros and similar; none was found),
+# compiled every module in dependency order with -j1 -DautoImplicit=false -DwarningAsError=true
+# (Challenge.lean without warningAsError, and allowed to warn only about its deliberate sorry),
+# printed the axioms of the two compared theorems through Solution, and replayed every module in
+# Lean's kernel with leanchecker 4.37.1. The lean and leanchecker binaries ran through local
+# wrapper scripts; lake was not used. The times are wall-clock seconds; modules ran up to three at
+# a time. The report follows, without its line naming the local working directory.
+== forbidden constructs (Challenge.lean is expected to contain sorry)
+== strict build of 9 modules, 1192 lines
+ok   C24/Defs (8 s)
+ok   Challenge (16 s)
+ok   C24/Clifford (24 s)
+ok   C24/Blocks (12 s)
+ok   C24/Code (12 s)
+ok   C24/Attain (11 s)
+ok   C24/Converse (11 s)
+ok   C24/Main (6 s)
+ok   Solution (5 s)
+== axioms (through Solution)
+'C24.fiveBitCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C24.pointwiseConjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+== kernel replay (leanchecker 4.37.1)
+replayed C24.Blocks (14 s)
+replayed C24.Attain (14 s)
+replayed C24.Clifford (14 s)
+replayed C24.Code (13 s)
+replayed C24.Converse (14 s)
+replayed C24.Defs (14 s)
+replayed C24.Main (13 s)
+replayed Challenge (13 s)
+replayed Solution (14 s)
+PASS

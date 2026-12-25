@@ -5,8 +5,12 @@ seven modules of about 1,100 lines in [lean/C24](lean/C24), with the statement f
 [Challenge.lean](lean/Challenge.lean) and [Solution.lean](lean/Solution.lean) beside them. There is
 no `sorry` outside Challenge.lean, no added axiom and no `native_decide`. The two compared theorems,
 and 16 results they rest on, depend only on `propext`, `Classical.choice` and `Quot.sound`
-([output/axioms.txt](output/axioms.txt)). The mathematics is not new: it is Theorem 2.1 of
-R. B. Rødgaard's preprint of 15 December 2026. This repository adds a machine-checked proof of it.
+([output/axioms.txt](output/axioms.txt)), and every module passed a replay in Lean's kernel with
+`leanchecker` ([output/replay.txt](output/replay.txt)). The mathematics is not new: it is
+Theorem 2.1 of R. B. Rødgaard's preprint of 15 December 2026. This repository adds a
+machine-checked proof of it. Anthropic's Claude wrote the statement, the proofs and these documents
+under the direction of Brett Kuprel (see [How this was made](#how-this-was-made)); no human expert
+has reviewed them.
 
 ## The question
 
@@ -20,10 +24,31 @@ bit: for every such code, a single measurement {Q_y} with
 
 > ∑_{y : y_i ≠ x_i} Tr(Q_y ρ_x) ≤ 2p(1−p) for every word x and every position i.
 
+Lin and de Wolf write the left side as E_{y∼Tr(Q_y ρ_x)}[Pr[x_i ≠ y_i]], the probability over the
+outcome y that y_i ≠ x_i, which is the sum above. Rødgaard calls Conjecture 1 the *pointwise
+decoding conjecture*.
+
+**Why the question matters.** Quantum random access codes are a standard tool of quantum
+information theory: Lin and de Wolf (Section 1.1) list their uses in lower bounds for one-way
+quantum finite automata, one-way quantum communication complexity and classical locally decodable
+codes. A measurement that reads one bit of a code may destroy the others, and Lin and de Wolf ask
+how far such "obfuscation" can go. Their Theorem 3 shows that no code can hide most of the bits of
+x from one measurement, but it allows the errors to concentrate on one position of a word, whereas
+reading a classical random access code with error 2p(1−p) once gives every bit of every word with
+error at most 2p(1−p). Conjecture 1 asks whether one measurement can always do as well bit by bit;
+Lin and de Wolf note that their minimax argument does not extend to it, because the worst bit
+error is not linear in the measurement and the prior (Section 7). Rødgaard's counterexample shows
+that the averaged guarantee cannot be made pointwise, already for five bits in four qubits at
+p = 3/4. Section 4 of the preprint relates the construction to work on post-measurement
+information (Gopal and Wehner, Phys. Rev. A 82, 022326, 2010), joint measurability (Bluhm and
+Nechita, arXiv:1807.01508) and random access codes and incompatibility of measurements (Carmeli,
+Heinosaari and Toigo, arXiv:1911.04360).
+
 The Open Quantum Problems catalogue lists this question as entry
 [C24](https://openquantumproblems.com/p/C24), "Pointwise decoding of every bit of a quantum random
-access code", with Rødgaard's preprint as a claimed solution (submitted in the catalogue's GitHub
-issue #175 on 21 December 2026).
+access code", with Rødgaard's preprint as a claimed solution (submitted in the catalogue's
+[GitHub issue #175](https://github.com/jpbruneton/open_quantum_problems/issues/175) on 21 December
+2026).
 
 ## The result
 
@@ -126,7 +151,8 @@ attains it.
    Hamming-distance bounds of Lin and de Wolf (their Theorems 2 and 3), which average over the
    bits, are not affected.
 3. **The range of p.** `PointwiseConjecture` quantifies over all real p ≥ 1/2, as Google DeepMind's
-   statement does. Lin and de Wolf assume p > 1/2, and the catalogue entry states no condition.
+   statement does. Lin and de Wolf assume p > 1/2 (in the introduction, Section 1.1; Definition 1
+   itself states no condition), and the catalogue entry states no condition.
    Including p = 1/2 changes nothing: there the measurement that outputs a uniformly random word
    errs with probability exactly 1/2 = 2p(1−p). Some lower bound on p is needed to keep the
    question from failing for a trivial reason: at p = 0 every assignment of density operators is a
@@ -155,15 +181,23 @@ attains it.
    instead of 1 to 5, and the cyclic successor j + 1 is taken in `Fin 5`.
 9. **Google DeepMind's statement.** Google DeepMind's formalization of Lin and de Wolf's paper
    ([formal-papers-2025 at commit 6ef2753](https://github.com/google-deepmind/formal-papers-2025/tree/6ef2753ce1aa0af97ab518e696ca3cd9f6a75421/arxiv/2506.01903))
-   states Conjecture 1 as `QRACWorstCaseBitConjecture` (`Defs.lean`, line 341), over the `POVM`,
-   `densityProb` and `IsDensityMatrix` of its CslibFrontier library, and proves it for n = 1 only.
-   `PointwiseConjecture` states the same conjecture in plain Mathlib, with the same quantifiers and
-   the same boundary p ≥ 1/2, but it was not compiled against DeepMind's declaration, because
-   that library was not available. During the statement review an agent proved the two statements
-   equivalent in Lean over copies of the three library notions that it reconstructed from their use
-   in DeepMind's files, in a scratch file that is not part of this repository. That this
-   repository also refutes DeepMind's declaration therefore rests on comparing the two
-   definitions, not on a Lean proof here.
+   states Conjecture 1 as `QRACWorstCaseBitConjecture` (`Defs.lean`, lines 341–346) and proves it
+   only for n = 1 (`qracWorstCaseBitConjecture_one`), where it follows at once from Theorem 3,
+   which DeepMind's files also prove. Its `QRAC n m p` (lines 81–89) bundles an encoding
+   `encode : (Fin n → Bool) → Matrix (Fin m → Bool) (Fin m → Bool) ℂ` with
+   `IsDensityMatrix (encode x)` for every x and, for every i, a `POVM Bool (Fin m → Bool)` whose
+   `densityProb` on `encode x` at the outcome `x i` is at least p. The conjecture asks, for every
+   such code with 1/2 ≤ p, for a `POVM (Fin n → Bool) (Fin m → Bool)` whose `densityProb` on
+   `encode x`, summed over the outcomes y with y i ≠ x i, is at most 2 * p * (1 - p) for all x
+   and i. Reading `IsDensityMatrix` as positive semidefinite with trace one (as the docstring of
+   `QRAC.isDensityMatrix` says), `POVM` as positive semidefinite effects that sum to the identity,
+   and `densityProb` as the real part of the trace of effect times state, these match `IsQRAC`
+   and `PointwiseConjecture` clause by clause, with the same quantifiers and the same boundary
+   p ≥ 1/2. The three notions come from DeepMind's CslibFrontier library, which was not available,
+   so these readings were not checked against its definitions and nothing here was compiled
+   against DeepMind's declaration. That this repository also refutes `QRACWorstCaseBitConjecture`
+   therefore rests on this comparison, not on a Lean proof. A search of the Palomar registry on
+   24 December 2026 found no entry concerning this problem.
 
 ## How the proof goes
 
@@ -243,10 +277,12 @@ with the independent kernels that ship with the toolchain (NanoDa and con-ron), 
 
 Without lake, [lean/build.sh](lean/build.sh) compiles every module with plain `lean` against a
 prebuilt Mathlib v4.37.1, with warnings as errors (Challenge.lean may only warn about its two
-`sorry`). It then prints the axioms of the two theorems and of 16 results they rest on, fails unless
-they are exactly `propext`, `Classical.choice` and `Quot.sound`, and replays every module in Lean's
-kernel with `leanchecker`. Set `LEAN` to a Lean 4.37.1 binary and `PKG` to a directory of built
-lake packages; the defaults are paths on the machine where the proof was checked.
+`sorry`). It then prints the axioms of the two theorems and of 16 results they rest on, fails if
+any axiom other than `propext`, `Classical.choice` and `Quot.sound` appears, and replays every
+module in Lean's kernel with `leanchecker`. Set `LEAN` to a Lean 4.37.1 binary and `PKG` to a
+directory of built lake packages; the defaults are paths on the machine where the proof was
+checked. build.sh itself has so far been run only with stub binaries, to test its control flow;
+the records in output/ come from wrapper scripts that run the same steps.
 
 What was run on this version, and recorded in [output/](output):
 
@@ -255,23 +291,28 @@ What was run on this version, and recorded in [output/](output):
   "declaration uses `sorry`".
 * [output/axioms.txt](output/axioms.txt): the axioms of the two compared theorems and of 16 results
   they rest on, all `propext`, `Classical.choice` and `Quot.sound`.
+* [output/replay.txt](output/replay.txt): a later clean-room run on fresh copies of the same files
+  (identical SHA-256 hashes): a scan for forbidden constructs, a strict build of every module, the
+  axioms of the two compared theorems, and a replay of all nine modules (C24.Defs, Clifford,
+  Blocks, Code, Converse, Attain, Main, Challenge and Solution) in Lean's kernel with
+  `leanchecker` 4.37.1, which passed.
 
-Both were run with local wrapper scripts, which call the same `lean` binary, against the same
-Mathlib build, with the same options as build.sh. Lake was not used. Neither the `leanchecker`
-replay nor `lake comparator` has been run on the Lean 4.37.1 version; Palomar's mechanical
-verification runs Comparator, Lean's kernel and the independent kernel con-ron.
+All three were run with local wrapper scripts, which call the same `lean` and `leanchecker`
+binaries, against the same Mathlib build, with the same options as build.sh. Lake was not used, and
+`lake comparator` has not been run locally; Palomar's mechanical verification runs Comparator,
+Lean's kernel and the independent kernel con-ron.
 
-The proof was first written for Lean 4.33.0, and that version passed an independent audit: a clean
-build with warnings as errors, the same axioms, a `leanchecker` replay of every module, and a review
-of the statement against the sources. It was then ported to Lean 4.37.1 and the module system. The
-port changed no definition and no theorem statement. Outside proofs it changed only the module
-headers (`module`, `public import`, `@[expose] public noncomputable section`) and docstrings; inside
-proofs it replaced four lemma names that Lean 4.37.1 deprecates (`if_pos`, `if_neg`, `if_true`,
-`if_false`) by their successors (`ite_eq_left`, `ite_eq_right`, `ite_true`, `ite_false`). The
-definitions of Challenge.lean are copied byte for byte from C24/Defs.lean, and the constants that
-the two theorems depend on, printed in the environments of Challenge.lean and of Solution.lean,
-agree apart from the internal names of anonymous instance arguments. Only Comparator's check of this
-is binding.
+The proof was first written for Lean 4.33.0, and that version passed an audit by a separate Claude
+agent (no human took part): a clean build with warnings as errors, the same axioms, a `leanchecker`
+replay of every module, and a review of the statement against the sources. It was then ported to
+Lean 4.37.1 and the module system. The port changed no definition and no theorem statement. Outside
+proofs it changed only the module headers (`module`, `public import`,
+`@[expose] public noncomputable section`) and docstrings; inside proofs it replaced four lemma names
+that Lean 4.37.1 deprecates (`if_pos`, `if_neg`, `if_true`, `if_false`) by their successors
+(`ite_eq_left`, `ite_eq_right`, `ite_true`, `ite_false`). The definitions of Challenge.lean are
+copied byte for byte from C24/Defs.lean, and the constants that the two theorems depend on,
+printed in the environments of Challenge.lean and of Solution.lean, agree apart from the internal
+names of anonymous instance arguments. Only Comparator's check of this is binding.
 
 The `lean/` directory follows the layout of the [Palomar](https://palomar-registry.org) registry:
 Challenge.lean, Solution.lean, [comparator.json](lean/comparator.json) and
@@ -281,14 +322,22 @@ AI use.
 ## Credits
 
 * The question is Conjecture 1 of H.-H. Lin and R. de Wolf, "Getting almost all the bits from a
-  quantum random access code", arXiv:2506.01903 (version 1, 2025).
-* The counterexample and its proof are due to R. B. Rødgaard, "A counterexample to the pointwise
-  decoding conjecture for quantum random access codes", GitHub preprint of 15 December 2026
+  quantum random access code", arXiv:2506.01903 (version 1, 2025, licensed CC BY 4.0; on
+  24 December 2026 it was the only version on arXiv, and arXiv listed no journal reference).
+* The counterexample and its proof are due to R. B. Rødgaard (Rico Brinch Rødgaard, ORCID
+  0009-0007-6509-2208), "A counterexample to the pointwise decoding conjecture for quantum random
+  access codes", GitHub preprint of 15 December 2026
   ([PDF at commit 0374dd4](https://github.com/FSD-roedgaard/fsd-research/blob/0374dd45f23959222b0469d307cbab23ee851732/papers/pointwise-qrac/main.pdf),
-  Theorem 2.1), not peer reviewed. The preprint states that he directed the research and that
-  OpenAI's ChatGPT and Codex contributed extensively, including to the flagged encoding and its
+  Theorem 2.1), not peer reviewed. The preprint states that its author directed the research and
+  that OpenAI's ChatGPT and Codex contributed extensively, including to the flagged encoding and its
   converse. The code, the separate tests, the ten-pair converse and the attaining measurement
-  formalized here are taken from the preprint.
+  formalized here are taken from the preprint. The preprint's repository also holds the author's
+  computational checks of the five-bit example
+  ([papers/pointwise-qrac/checks at the same commit](https://github.com/FSD-roedgaard/fsd-research/tree/0374dd45f23959222b0469d307cbab23ee851732/papers/pointwise-qrac/checks)):
+  exact integer arithmetic (`qrac_exact.py`), three negative controls (`Controls.py`), a
+  floating-point NumPy implementation (`full_matrix.py`) and their expected output. The folder,
+  inspected on 24 December 2026, contains no Lean files. This formalization neither uses nor
+  depends on these checks.
 * Google DeepMind's formal-papers-2025 project stated Conjecture 1 in Lean; `PointwiseConjecture`
   follows its boundary p ≥ 1/2.
 * The Open Quantum Problems catalogue lists the question as entry C24.
@@ -297,14 +346,19 @@ AI use.
 
 Anthropic's Claude, working in Claude Code, wrote this repository under the direction of Brett
 Kuprel, on 24 December 2026: the Lean statement, the proofs, the Challenge and Solution files,
-build.sh, the README and the metadata (the licence is the standard Apache text). A coordinating
-Claude session wrote the statement (C24/Defs.lean) before any proof. Separate agents then reviewed
-the statement against the sources, wrote the proof against the fixed statement file, audited that
-version, ported it to Lean 4.37.1 and the module system, and wrote these documents. The statement,
-its review, the proof and the audit used the model claude-opus-5-6; the port and the documents used
-claude-opus-5-5. The agents compiled only through wrapper scripts, and the rules of the work forbade
-`sorry`, added axioms, `native_decide` and any change to a statement. No human expert has reviewed
-the statement, the proofs or the documents. Brett Kuprel is the human author and maintainer.
+build.sh, `.github/workflows/palomar-preflight.yml`, the records in output/, the README and the
+metadata (the licence is the standard Apache text). A coordinating Claude session wrote the
+statement (C24/Defs.lean) before any proof. Separate agents then reviewed the statement against the
+sources, wrote the proof against the fixed statement file, audited that version, ported it to
+Lean 4.37.1 and the module system, and wrote these documents. The statement, its review, the proof
+and the audit used the model claude-opus-5-6; the port and the documents used claude-opus-5-5.
+Before submission, agents rebuilt the ported files from scratch and replayed every module with
+`leanchecker` (output/replay.txt), and rehearsed Palomar's editorial review against its published
+policy; an agent using claude-opus-5-5 then revised the README, the metadata and output/ in
+response, without changing any Lean file. The agents compiled only through wrapper scripts, and the
+rules of the work forbade `sorry`, added axioms, `native_decide` and any change to a statement. No
+human expert has reviewed the statement, the proofs or the documents. Brett Kuprel is the human
+author and maintainer.
 [formalization.yaml](lean/formalization.yaml) records the sources, the authorship and the AI use.
 
 ## License

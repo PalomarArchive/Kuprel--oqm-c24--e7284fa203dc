@@ -5,13 +5,17 @@ project:
   description: >-
     An (n, m, p) quantum random access code encodes every n-bit word x in a density operator on m
     qubits so that, for each position i, some two-outcome measurement recovers the bit x_i with
-    probability at least p on every word. Lin and de Wolf (arXiv:2506.01903) proved that a single
-    measurement of the whole word recovers x up to expected Hamming distance 2p(1-p)n, and asked in
-    their Conjecture 1 whether a single measurement can also keep the error probability of every
-    bit of every word at most 2p(1-p). This formalization proves that it cannot. Following Theorem
-    2.1 of a December 2026 preprint by R. B. Rødgaard, it constructs a (5, 4, 3/4) code, five bits
-    in four qubits, and proves that the least possible worst-case bit error of a measurement of the
-    whole word is exactly 1/2 - 1/(4√5) ≈ 0.388, which exceeds 3/8 = 2p(1-p): every measurement
+    probability at least p on every word. Such codes are a standard tool for lower bounds on
+    one-way quantum communication complexity, one-way quantum finite automata and classical locally
+    decodable codes. Lin and de Wolf (arXiv:2506.01903) proved that a single measurement of the
+    whole word recovers x up to expected Hamming distance 2p(1-p)n, and asked in their Conjecture 1
+    whether every code also admits a single measurement that keeps the error probability of every
+    bit of every word at most 2p(1-p), as reading a classical random access code with error
+    2p(1-p) does. This formalization proves that not every code admits one, so the guarantee on
+    the average over the bits cannot be made pointwise. Following Theorem 2.1 of a December 2026
+    preprint by R. B. Rødgaard, it constructs a (5, 4, 3/4) code, five bits in four qubits, and
+    proves that the least possible worst-case bit error of a measurement of the whole word is
+    exactly 1/2 - 1/(4√5) ≈ 0.388, which exceeds 3/8 = 2p(1-p): every measurement
     errs with at least this probability at some bit of some word, and one measurement errs with at
     most this probability at every bit of every word. Ten special words carry a classical flag that
     reveals four of their bits, together with a state built from five pairwise anticommuting
@@ -40,7 +44,7 @@ classification:
 sources:
   - title: "A counterexample to the pointwise decoding conjecture for quantum random access codes"
     authors:
-      - "R. B. Rødgaard"
+      - "Rico Brinch Rødgaard"
     id: "https://github.com/FSD-roedgaard/fsd-research/blob/0374dd45f23959222b0469d307cbab23ee851732/papers/pointwise-qrac/main.pdf"
     type: "paper"
     location: >-
@@ -60,16 +64,25 @@ sources:
       H_y ≤ √5 comes from the positivity of 1 + v·Γ for a unit vector v instead of from H_y² = 5;
       one positivity lemma covers every state and effect; and the sixteen-dimensional space is the
       direct sum of blocks of dimensions 5, 4, 4 and 3, identified with four qubits by a bijection
-      of the bases. Theorem 3.1 of the preprint is not formalized.
+      of the bases. Theorem 3.1 of the preprint is not formalized. The preprint's byline is
+      R. B. Rødgaard; the full name and ORCID 0009-0007-6509-2208 are given on its first page. The
+      preprint's repository also holds the author's computational checks of the five-bit example
+      (papers/pointwise-qrac/checks at the same commit): exact integer arithmetic (qrac_exact.py),
+      three negative controls (Controls.py), a floating-point NumPy implementation
+      (full_matrix.py) and their expected output. The folder, inspected on 24 December 2026,
+      contains no Lean files. This formalization neither uses nor depends on these checks.
   - title: "Getting almost all the bits from a quantum random access code"
     authors:
       - "Han-Hsuan Lin"
       - "Ronald de Wolf"
     id: "arXiv:2506.01903v1"
     type: "paper"
-    location: "Definition 1 (quantum random access codes) and Conjecture 1 (Section 7, Open problem)"
+    location: >-
+      Definition 1 (quantum random access codes) and Conjecture 1 (Section 7, Open problem); the
+      standing assumption p > 1/2 is in Section 1.1. Version 1 was the only version on arXiv on 24
+      December 2026, with no journal reference listed.
     relationship: "other"
-    license: "unknown"
+    license: "CC-BY-4.0"
     author_endorsement: "not-contacted"
     note: >-
       This paper poses the question. IsQRAC states its Definition 1 and PointwiseConjecture its
@@ -96,14 +109,20 @@ related_formalizations:
     relationship: "other"
     note: >-
       Google DeepMind's formalization of arXiv:2506.01903 states Conjecture 1 as
-      QRACWorstCaseBitConjecture (Defs.lean, line 341), over the POVM, densityProb and
-      IsDensityMatrix of its CslibFrontier library, and proves it for n = 1 only. PointwiseConjecture
-      states the same conjecture in plain Mathlib, with the same quantifiers and the same boundary
-      p ≥ 1/2, and this repository proves its negation. This repository does not import that
-      project, and its theorem was not compiled against DeepMind's declaration, because the
-      CslibFrontier library was not available. During the statement review an agent proved the two
-      statements equivalent in Lean over copies of the three library notions that it reconstructed
-      from their use in DeepMind's files, in a scratch file that is not part of this repository.
+      QRACWorstCaseBitConjecture (Defs.lean, lines 341-346), over the POVM, densityProb and
+      IsDensityMatrix of its CslibFrontier library, and proves it only for n = 1
+      (qracWorstCaseBitConjecture_one), where it follows at once from Theorem 3, which it also
+      proves. PointwiseConjecture states the same conjecture in plain Mathlib, with the same
+      quantifiers and the same boundary p ≥ 1/2, and this repository proves its negation: reading
+      IsDensityMatrix as positive semidefinite with trace one (as the docstring of
+      QRAC.isDensityMatrix says), POVM as positive semidefinite effects that sum to the identity,
+      and densityProb as the real part of the trace of effect times state, DeepMind's QRAC (lines
+      81-89) and conjecture match IsQRAC and PointwiseConjecture clause by clause. This repository
+      does not import that project. The CslibFrontier library was not available, so these readings
+      were not checked against its definitions and nothing was compiled against DeepMind's
+      declaration; that this repository also refutes it rests on this comparison, not on a Lean
+      proof. A search of the Palomar registry on 24 December 2026 found no entry concerning this
+      problem.
 
 status:
   scope: >-
@@ -133,7 +152,7 @@ status:
     - "Quot.sound"
   main_results:
     - declaration: "C24.fiveBitCode"
-      file: "C24/Main.lean"
+      file: "lean/C24/Main.lean"
       sorry_count: 0
       axioms:
         - "propext"
@@ -141,7 +160,7 @@ status:
         - "Quot.sound"
       comparator_config: "lean/comparator.json"
     - declaration: "C24.pointwiseConjecture_false"
-      file: "C24/Main.lean"
+      file: "lean/C24/Main.lean"
       sorry_count: 0
       axioms:
         - "propext"
@@ -151,9 +170,10 @@ status:
   gaps: >-
     Theorem 3.1 of Rødgaard's preprint is not formalized. The conjecture was not compiled against
     Google DeepMind's QRACWorstCaseBitConjecture; PointwiseConjecture restates it in plain Mathlib.
-    The records in output/ come from a strict build and an axiom check on Lean 4.37.1; a leanchecker
-    replay and lake comparator were not run on this version, and are left to Palomar's mechanical
-    verification. No human expert has reviewed the statement, the proofs or the documents.
+    The records in output/ come from a strict build, an axiom check and a later clean-room rebuild
+    with a leanchecker replay of every module (output/replay.txt), all on Lean 4.37.1; lake
+    comparator was not run locally and is left to Palomar's mechanical verification. No human
+    expert has reviewed the statement, the proofs or the documents.
 
 automation:
   methods:
@@ -166,9 +186,9 @@ automation:
         December 2026, for Lean 4.33.0. The coordinating session wrote the Lean statement
         (C24/Defs.lean) and a plan of the proof taken from the preprint. Separate agents
         then took the steps in turn: a review of the statement against the sources before any proof
-        was written, the proof against the fixed statement file, and an independent audit (clean
-        strict build, axioms, kernel replay, fidelity review). The agents compiled only through
-        wrapper scripts around the Lean binary.
+        was written, the proof against the fixed statement file, and an audit by a separate agent
+        (clean strict build, axioms, kernel replay, fidelity review). The agents compiled only
+        through wrapper scripts around the Lean binary.
       prompting_notes: >-
         The agents were given the catalogue entry, the preprint and the papers as data, the plan of
         the proof, the fixed statement file, and rules that forbid sorry, added axioms,
@@ -183,6 +203,17 @@ automation:
         wrote Challenge.lean, Solution.lean, comparator.json and the Lake files; another wrote the
         README, this metadata, lean/build.sh, the Palomar preflight workflow and the records in
         output/. The port changed no definition and no theorem statement.
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: >-
+        Before submission, on 24 December 2026, agents using this model rebuilt the Lean 4.37.1
+        files from scratch with warnings as errors and replayed every module with leanchecker
+        (output/replay.txt), compared the constants of the two compared theorems in the Challenge
+        and Solution environments, rehearsed Palomar's editorial review against its published
+        policy, and then revised the README, this metadata and output/ in response to the
+        rehearsal; no Lean file changed.
   spend_usd: "not tracked"
   notes: >-
     AI assistance was material: Claude wrote all the Lean code and all the documents. Brett Kuprel
@@ -223,8 +254,11 @@ review:
     passed and found two inaccurate docstrings, since corrected. After the port to Lean 4.37.1, the
     modules were rebuilt with warnings as errors and their axioms printed (output/), and the
     constants on which the two compared theorems depend were printed in the Challenge and Solution
-    environments and compared. Comparator and the kernel checks of Palomar's verification are the
-    binding checks of the ported version.
+    environments and compared. A later clean-room rebuild of the ported files, with a leanchecker
+    replay of every module, passed (output/replay.txt). Agents also rehearsed Palomar's editorial
+    review of the documents against its published policy; it found no blocking problem, and its
+    suggestions changed only the README, this metadata and output/. Comparator and the kernel
+    checks of Palomar's verification are the binding checks of the ported version.
 
 alignment:
   namespace: "C24"
@@ -252,7 +286,7 @@ alignment:
 
 acknowledgements: >-
   Lean and Mathlib. H.-H. Lin and R. de Wolf posed the question; R. B. Rødgaard found the
-  counterexample (his preprint states that he directed the research and that OpenAI's ChatGPT and
-  Codex contributed extensively, including to the flagged encoding and its converse). Google
-  DeepMind's formal-papers-2025 project stated Conjecture 1 in Lean; PointwiseConjecture follows
+  counterexample (the preprint states that its author directed the research and that OpenAI's
+  ChatGPT and Codex contributed extensively, including to the flagged encoding and its
+  converse). Google DeepMind's formal-papers-2025 project stated Conjecture 1 in Lean; PointwiseConjecture follows
   its boundary p ≥ 1/2. The Open Quantum Problems catalogue lists the question as entry C24.

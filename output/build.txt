@@ -16,6 +16,7 @@ Challenge.lean:76:8: warning: declaration uses `sorry`
 Challenge.lean:81:8: warning: declaration uses `sorry`
 Challenge: ok (7.2 s; its only output is the two warnings above)
 
-# Not part of this record: lean/build.sh itself, its leanchecker replay and lake comparator were
-# not run on the Lean 4.37.1 version. Palomar's mechanical verification runs Comparator, Lean's
+# Not part of this record: lean/build.sh itself was not run on these files (wrapper scripts ran its
+# steps); a later fresh strict build with a leanchecker replay of every module is in replay.txt;
+# lake comparator was not run locally. Palomar's mechanical verification runs Comparator, Lean's
 # kernel and the independent kernel con-ron.
